@@ -1,4 +1,4 @@
-"""Ассемблер УВМ (вариант 1): этап 1, CSV -> промежуточное представление."""
+"""Ассемблер УВМ (вариант 1): перевод CSV в машинный код."""
 
 import argparse
 import csv
@@ -7,6 +7,8 @@ import sys
 OPCODES = {"load": 6, "read": 4, "write": 1, "neg": 5}
 FIELD_BITS = {"load": 10, "read": 15, "write": 15, "neg": 15}
 ROW_LENGTH = 2
+OPCODE_BITS = 3
+COMMAND_SIZE = 3
 
 
 def parse_row(row, line):
@@ -35,6 +37,22 @@ def parse_program(lines):
     return program
 
 
+def encode_command(command):
+    """Упаковать поля A и B в 3 байта, младший байт первым."""
+    word = command["A"] | command["B"] << OPCODE_BITS
+    return word.to_bytes(COMMAND_SIZE, "little")
+
+
+def assemble(program):
+    """Преобразовать список команд в машинный код."""
+    return b"".join(encode_command(command) for command in program)
+
+
+def format_bytes(code):
+    """Представить байты в формате тестов из спецификации."""
+    return ", ".join(f"0x{byte:02X}" for byte in code)
+
+
 def main(argv=None):
     """Запустить ассемблер из командной строки."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ")
@@ -45,14 +63,18 @@ def main(argv=None):
     try:
         with open(args.source, encoding="utf-8", newline="") as file:
             program = parse_program(file)
+        code = assemble(program)
+        with open(args.output, "wb") as file:
+            file.write(code)
     except (OSError, ValueError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return 1
+    print(f"Размер двоичного файла: {len(code)} байт")
     if args.test:
-        for command in program:
-            print(f"A={command['A']}, B={command['B']}")
+        print(format_bytes(code))
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+
