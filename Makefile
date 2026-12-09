@@ -11,3 +11,7 @@ copy:
 neg:
 	python src/assembler.py examples/neg.csv neg.bin
 	python src/interpreter.py neg.bin dump.json 100 300
+
+vector:
+	python src/assembler.py examples/vector.csv vector.bin
+	python src/interpreter.py vector.bin dump.json 100 106

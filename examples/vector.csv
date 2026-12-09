@@ -1,0 +1,30 @@
+# Вектор длины 7 по адресам 100..106
+load,1
+write,100
+load,5
+write,101
+load,10
+write,102
+load,0
+write,103
+load,100
+write,104
+load,512
+write,105
+load,1023
+write,106
+# Унарный минус, результат в исходный вектор
+load,100
+neg,100
+load,101
+neg,101
+load,102
+neg,102
+load,103
+neg,103
+load,104
+neg,104
+load,105
+neg,105
+load,106
+neg,106

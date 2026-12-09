@@ -1,0 +1,19 @@
+# Двойной минус возвращает исходные числа
+load,7
+write,100
+load,77
+write,101
+load,777
+write,102
+load,100
+neg,100
+load,101
+neg,101
+load,102
+neg,102
+load,100
+neg,200
+load,101
+neg,201
+load,102
+neg,202

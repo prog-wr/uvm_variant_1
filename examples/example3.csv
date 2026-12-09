@@ -1,0 +1,25 @@
+# Минус матрицы 2x3 на месте (по строкам)
+load,1
+write,100
+load,2
+write,101
+load,3
+write,102
+load,4
+write,103
+load,5
+write,104
+load,6
+write,105
+load,100
+neg,100
+load,101
+neg,101
+load,102
+neg,102
+load,103
+neg,103
+load,104
+neg,104
+load,105
+neg,105
