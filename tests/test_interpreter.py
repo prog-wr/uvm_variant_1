@@ -14,6 +14,16 @@ from interpreter import Machine  # noqa: E402
 class InterpreterTest(unittest.TestCase):
     """Проверка выполнения программ."""
 
+    def test_negate(self):
+        """Унарный минус сохраняет результат в память."""
+        path = ROOT / "examples" / "neg.csv"
+        with open(path, encoding="utf-8") as file:
+            code = assemble(parse_program(file))
+        machine = Machine()
+        machine.run(code)
+        self.assertEqual(machine.memory[200:203], [-5, 0, -1023])
+        self.assertEqual(machine.memory[300], 5)
+
     def test_copy_array(self):
         """Массив копируется на новый адрес."""
         path = ROOT / "examples" / "copy.csv"

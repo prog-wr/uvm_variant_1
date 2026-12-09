@@ -8,7 +8,7 @@ MEMORY_SIZE = 1 << 15
 COMMAND_SIZE = 3
 OPCODE_BITS = 3
 OPCODE_MASK = (1 << OPCODE_BITS) - 1
-LOAD, READ, WRITE = 6, 4, 1
+LOAD, READ, WRITE, NEG = 6, 4, 1, 5
 
 
 def decode_command(chunk):
@@ -34,8 +34,17 @@ class Machine:
             self.accumulator = self.memory[operand]
         elif opcode == WRITE:
             self.memory[operand] = self.accumulator
+        elif opcode == NEG:
+            self.negate(operand)
         else:
             raise ValueError(f"неподдерживаемый код операции {opcode}")
+
+    def negate(self, target):
+        """Записать в target минус значение по адресу из аккумулятора."""
+        source = self.accumulator
+        if not 0 <= source < MEMORY_SIZE:
+            raise ValueError(f"неверный адрес в аккумуляторе: {source}")
+        self.memory[target] = -self.memory[source]
 
     def run(self, code):
         """Выполнить программу из отдельной памяти команд."""
